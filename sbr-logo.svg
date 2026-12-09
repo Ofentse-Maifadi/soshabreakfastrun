@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Sosha Breakfast Run placeholder logo</title>
+  <circle cx="256" cy="256" r="244" fill="#0756d8"/>
+  <circle cx="256" cy="256" r="211" fill="none" stroke="#ffffff" stroke-width="10" opacity=".92"/>
+  <path d="M122 337c47-40 85-58 134-58s87 18 134 58" fill="none" stroke="#f0444f" stroke-width="15" stroke-linecap="round"/>
+  <text x="256" y="247" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="800" letter-spacing="-10" text-anchor="middle">SBR</text>
+</svg>

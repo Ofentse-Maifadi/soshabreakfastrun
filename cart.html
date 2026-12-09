@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart | Sosha Breakfast Run</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" style="position: relative; background: var(--ink);">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SBR</span>
+      <span class="brand-name">Sosha Breakfast<br>Run</span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <main style="padding-top: 50px; padding-bottom: 50px;">
+    <section class="section">
+      <div class="section-inner" style="max-width: 800px;">
+        <h2>Your Cart</h2>
+        <div id="cart-items" style="margin-top: 30px; margin-bottom: 30px;"></div>
+        <div style="border-top: 2px solid #ccc; padding-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+          <h3>Total: <span id="cart-total">R 0.00</span></h3>
+          <a href="checkout.html" class="button button-light" style="background: var(--blue); color: white; text-decoration: none;" id="checkout-btn">Proceed to Checkout</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function renderCart() {
+      let cart = JSON.parse(localStorage.getItem('sbr_cart')) || [];
+      let cartContainer = document.getElementById('cart-items');
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+        document.getElementById('checkout-btn').style.display = 'none';
+        return;
+      }
+
+      cartContainer.innerHTML = "";
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartContainer.innerHTML += `
+          <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
+            <span>${item.name}</span>
+            <span>R ${item.price.toFixed(2)} <button onclick="removeItem(${index})" style="color: red; margin-left: 10px; background: none; border: none; cursor: pointer;">X</button></span>
+          </div>
+        `;
+      });
+      document.getElementById('cart-total').innerText = `R ${total.toFixed(2)}`;
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem('sbr_cart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('sbr_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
